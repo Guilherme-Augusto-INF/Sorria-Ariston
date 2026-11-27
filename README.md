@@ -2,6 +2,8 @@
 
 Site institucional profissional para clínica odontológica em Carapicuíba/SP.
 
+**Publicação:** https://sorriaariston.pages.dev (Cloudflare Pages, URL temporária)
+
 ## Estrutura do projeto
 
 ```
@@ -11,12 +13,12 @@ sorria-ariston/
 │   ├── DESIGN.md
 │   ├── ESTRUTURA.md
 │   └── CONTEUDO.md
-├── src/
-│   ├── index.html
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── google87f94d9d56cacf74.html
 ├── sitemap.xml
 ├── robots.txt
 └── README.md
@@ -48,6 +50,7 @@ sorria-ariston/
 - Rolagem suave para âncoras
 - Acessibilidade WCAG 2.1 AA (foco visível, link pular conteúdo, ARIA, contraste)
 - SEO completo (title, meta description, headings hierárquicos, Open Graph, sitemap, robots.txt, canonical, JSON-LD)
+- Verificação do Google Search Console (google87f94d9d56cacf74.html)
 
 ## Paleta de cores
 
@@ -73,8 +76,8 @@ As imagens são placeholders com comentário indicando que são de referência. 
 - Não inventar depoimentos, avaliações, credenciais ou fotografias como reais da clínica.
 - Conformidade CFO/CRO-SP: sem promessas de resultados clínicos.
 - O formulário de contato é estático (sem backend). Para envio real, integrar com um serviço de formulários ou backend próprio.
-- O domínio `sorria-ariston.example.com` usado nos metadados é placeholder; substituir pelo domínio real antes de publicar.
+- URL atual de publicação: `https://sorriaariston.pages.dev` (temporária, via Cloudflare Pages). Ao comprar o domínio definitivo, atualizar `index.html` (canonical e Open Graph), `sitemap.xml` e `robots.txt`.
 
 ## Como executar
 
-Abra o arquivo `src/index.html` em qualquer navegador moderno. Não requer build, servidor local ou dependências externas (exceto carregamento das Google Fonts via CDN).
+Abra o arquivo `index.html` em qualquer navegador moderno. Não requer build, servidor local ou dependências externas (exceto carregamento das Google Fonts via CDN).
