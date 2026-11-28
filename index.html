@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* Aplica o tema salvo antes da primeira pintura (evita flash).
+       Padrão = claro; só ativa escuro se o visitante escolheu. */
+    (function () {
+      try {
+        if (localStorage.getItem('tema') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) { /* armazenamento indisponível: segue no modo claro */ }
+    })();
+  </script>
   <title>Sorria Ariston — Odontologia | Dra. Jordana Ribeiro | Carapicuíba/SP</title>
   <meta name="description" content="Sorria Ariston Odontologia em Carapicuíba/SP. Atendimento acolhedor, avaliação odontológica e cuidados personalizados para seu sorriso. Agende seu horário.">
   <meta name="robots" content="index, follow">
@@ -33,7 +44,7 @@
   <link rel="preload" href="fonts/inter-var-400-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lora-400.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/style.css?v=20261128c">
+  <link rel="stylesheet" href="css/style.css?v=20261128d">
 
   <!-- Dados estruturados LocalBusiness / Dentist -->
   <script type="application/ld+json">
@@ -98,6 +109,10 @@
       </nav>
 
       <div class="header-acoes">
+        <button class="btn-tema" type="button" aria-label="Ativar modo escuro" title="Alternar para modo escuro">
+          <svg class="icone icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icone icone-sol" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></svg>
+        </button>
         <a class="btn btn-whatsapp" aria-label="Falar pelo WhatsApp" data-wa-texto rel="noopener noreferrer" href="https://wa.me/5511996228315?text=Ol%C3%A1%20Dra.%20Jordana%20Ribeiro%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Sorria%20Ariston.">
           <svg class="icone icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.54 4.53c-3.39-3.39-8.88-3.39-12.27 0-3.39 3.39-3.39 8.88 0 12.27-1.58 5.12 4.54 9.06 9.12 9.06 3.39 0 8.88-3.39 12.27 0 3.39-3.39 3.39-8.88 0-12.27zM1.5 12c0-5.79 4.71-10.5 10.5-10.5 5.79 0 10.5 4.71 10.5 10.5 0 4.4-2.73 8.18-6.63 9.6-.65.1-1.33.16-2.02.16-1.29 0-2.51-.32-3.6-.88l-.05-.03c-.69-.35-1.36-.91-1.88-1.69-.32-.48-.49-1.05-.49-1.68 0-.24.03-.48.08-.71.11-.77.53-1.48 1.19-1.97 1.48-1.07 3.39-1.13 4.93-.42 1.04.49 1.64 1.46 1.64 2.53 0 .57-.14 1.13-.39 1.64-.45.94-1.27 1.67-2.32 1.94-1.11.3-2.33.33-3.57.07-1.97-.4-3.64-1.62-4.5-3.57m10.5-8.5c-4.69 0-8.5 3.81-8.5 8.5 0 4.1 2.88 7.55 6.75 8.27.16.06.33.09.5.09.39 0 .78-.12 1.13-.32.9-.52 1.36-1.59 1.04-2.59-.34-1.04-.97-1.87-1.86-2.16-.45-.15-.92-.12-1.38-.04-1.06.2-2.14.75-2.78 1.61-.6.8-.84 1.76-.74 2.67.14 1.29 1.12 2.33 2.43 2.33.82 0 1.63-.38 2.18-.98l.02-.02c.68-.74 1.1-1.73 1.26-2.78.19-1.25-.04-2.53-.93-3.32-1.28-1.12-2.93-1.41-4.39-1.04-.98.24-1.93.84-2.76 1.67-1.24 1.24-1.87 2.68-1.87 4.28 0 1.36.44 2.65 1.24 3.67.39.51.85.97 1.36 1.38.6.48 1.27.87 1.96 1.17l.03.01c.72.32 1.47.48 2.22.48.44 0 .88-.05 1.31-.15 1.17-.29 2.28-.93 3.11-1.88 1.19-1.37 1.92-3.07 1.92-4.88-.01-4.69-3.81-8.5-8.5-8.5"/></svg>
           WhatsApp
@@ -634,6 +649,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261128c"></script>
+  <script src="js/main.js?v=20261128d"></script>
 </body>
 </html>

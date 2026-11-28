@@ -264,4 +264,45 @@
       }
     });
   }
+
+  // ------------------------------------------------------------------
+  // 7. Alternância de tema (claro/escuro) com persistência
+  // ------------------------------------------------------------------
+  var btnTema = document.querySelector('.btn-tema');
+  var raiz = document.documentElement;
+  var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+  function temaAtual() {
+    return raiz.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function atualizarBotaoTema(tema) {
+    if (!btnTema) return;
+    var escuro = tema === 'dark';
+    btnTema.setAttribute('aria-label', escuro ? 'Ativar modo claro' : 'Ativar modo escuro');
+    btnTema.setAttribute('title', escuro ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+    btnTema.setAttribute('aria-pressed', escuro ? 'true' : 'false');
+  }
+
+  function aplicarTema(tema, persistir) {
+    if (tema === 'dark') {
+      raiz.setAttribute('data-theme', 'dark');
+    } else {
+      raiz.removeAttribute('data-theme');
+    }
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', tema === 'dark' ? '#110505' : '#2E5E4E');
+    }
+    if (persistir) {
+      try { localStorage.setItem('tema', tema); } catch (e) { /* sem armazenamento */ }
+    }
+    atualizarBotaoTema(tema);
+  }
+
+  if (btnTema) {
+    atualizarBotaoTema(temaAtual());
+    btnTema.addEventListener('click', function () {
+      aplicarTema(temaAtual() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
 })();

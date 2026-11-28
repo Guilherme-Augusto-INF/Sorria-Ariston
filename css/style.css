@@ -1277,3 +1277,278 @@ ul {
     align-items: stretch;
   }
 }
+
+/* =====================================================================
+   TEMA ESCURO (dark burgundy) — alternável via [data-theme="dark"]
+   O modo claro (padrão) permanece intacto: :root acima não é alterado.
+   Sobrescreve apenas tokens seguros + superfícies que usavam --cor-branco.
+   --cor-branco permanece #FFFFFF (usado como texto de botões).
+   ===================================================================== */
+[data-theme="dark"] {
+  --cor-primaria: #8F303D;
+  --cor-primaria-escura: #541820;
+  --cor-secundaria: #A83D48;
+  --cor-clara: #351015;
+  --cor-fundo: #110505;
+  --cor-texto: #F3E9E7;
+  --cor-texto-suave: #C9B6B5;
+  --cor-destaque: #C27A80;
+  --cor-destaque-escura: #8F303D;
+  --cor-secundaria-clara: #C9B6B5;
+}
+
+/* Superfícies de seção (alternância escura) */
+[data-theme="dark"] .clinica,
+[data-theme="dark"] .tratamentos-infantis,
+[data-theme="dark"] .galeria,
+[data-theme="dark"] .localizacao {
+  background-color: #1C080B;
+}
+[data-theme="dark"] .diferenciais,
+[data-theme="dark"] .faq {
+  background-color: #110505;
+}
+
+/* Headings legíveis sobre fundo escuro */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: var(--cor-branco);
+}
+
+/* Header */
+[data-theme="dark"] .header {
+  background-color: rgba(17, 5, 5, 0.92);
+  border-bottom: 1px solid rgba(194, 122, 128, 0.14);
+}
+[data-theme="dark"] .logo,
+[data-theme="dark"] .logo-sub { color: var(--cor-branco); }
+[data-theme="dark"] .nav-link { color: var(--cor-texto-suave); }
+[data-theme="dark"] .nav-link:hover { color: var(--cor-branco); }
+
+/* Menu mobile */
+[data-theme="dark"] .menu-mobile {
+  background-color: #1C080B;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.55);
+}
+[data-theme="dark"] .menu-lista li a {
+  color: var(--cor-texto);
+  border-bottom: 1px solid rgba(243, 233, 231, 0.08);
+}
+[data-theme="dark"] .menu-lista li a:hover { color: var(--cor-destaque); }
+[data-theme="dark"] .hamburger,
+[data-theme="dark"] .hamburger::before,
+[data-theme="dark"] .hamburger::after { background-color: var(--cor-texto); }
+[data-theme="dark"] .btn-menu-mobile[aria-expanded="true"] .hamburger { background-color: transparent; }
+
+/* Botões */
+[data-theme="dark"] .btn-whatsapp,
+[data-theme="dark"] .btn-primary {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+[data-theme="dark"] .btn-whatsapp:hover,
+[data-theme="dark"] .btn-primary:hover {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-branco);
+}
+[data-theme="dark"] .btn-outline {
+  border-color: var(--cor-branco);
+  color: var(--cor-branco);
+}
+[data-theme="dark"] .btn-outline:hover {
+  background-color: var(--cor-branco);
+  color: var(--cor-primaria-escura);
+}
+
+/* Hero */
+[data-theme="dark"] .hero-badge {
+  color: var(--cor-destaque);
+  background-color: rgba(194, 122, 128, 0.12);
+}
+[data-theme="dark"] .hero-descricao { color: var(--cor-texto-suave); }
+
+/* Cards */
+[data-theme="dark"] .card-tratamento,
+[data-theme="dark"] .card-diferencial {
+  background-color: #351015;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(194, 122, 128, 0.10);
+}
+[data-theme="dark"] .card-tratamento:hover,
+[data-theme="dark"] .card-diferencial:hover {
+  background-color: #3A1218;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] .icone-servico {
+  background-color: #260B0E;
+  color: var(--cor-destaque);
+}
+[data-theme="dark"] .card-tratamento p,
+[data-theme="dark"] .lista-procedimentos li,
+[data-theme="dark"] .card-diferencial p { color: var(--cor-texto-suave); }
+[data-theme="dark"] .lista-procedimentos li::before { background-color: var(--cor-primaria); }
+[data-theme="dark"] .icone-diferencial,
+[data-theme="dark"] .icone-check { color: var(--cor-destaque); }
+
+/* Galeria */
+[data-theme="dark"] .item-galeria {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(194, 122, 128, 0.10);
+}
+[data-theme="dark"] .bloco-imagem-galeria {
+  background-color: #260B0E;
+  color: var(--cor-texto-suave);
+}
+
+/* FAQ */
+[data-theme="dark"] .item-acordeao { border-bottom: 1px solid rgba(243, 233, 231, 0.10); }
+[data-theme="dark"] .pergunta-acordeao { color: var(--cor-texto); }
+[data-theme="dark"] .pergunta-acordeao:hover,
+[data-theme="dark"] .pergunta-acordeao[aria-expanded="true"] { color: var(--cor-destaque); }
+[data-theme="dark"] .resposta-acordeao { color: var(--cor-texto-suave); }
+
+/* Localização / contato / formulário */
+[data-theme="dark"] .item-contato strong { color: var(--cor-texto); }
+[data-theme="dark"] .item-contato span,
+[data-theme="dark"] .item-contato a { color: var(--cor-texto-suave); }
+[data-theme="dark"] .item-contato a:hover { color: var(--cor-destaque); }
+[data-theme="dark"] .item-contato .icone { color: var(--cor-destaque); }
+[data-theme="dark"] .horarios-funcionamento li { color: var(--cor-texto); }
+
+[data-theme="dark"] .grupo-form label { color: var(--cor-texto); }
+[data-theme="dark"] .grupo-form input,
+[data-theme="dark"] .grupo-form textarea {
+  background-color: #1C080B;
+  color: var(--cor-texto);
+  border: 1px solid rgba(243, 233, 231, 0.16);
+}
+[data-theme="dark"] .grupo-form input::placeholder,
+[data-theme="dark"] .grupo-form textarea::placeholder { color: rgba(201, 182, 181, 0.7); }
+[data-theme="dark"] .grupo-form input:focus,
+[data-theme="dark"] .grupo-form textarea:focus {
+  outline-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(194, 122, 128, 0.18);
+}
+[data-theme="dark"] .grupo-form input:invalid,
+[data-theme="dark"] .grupo-form textarea:invalid { border-color: #d98a8a; }
+
+[data-theme="dark"] .mapa-localizacao {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(194, 122, 128, 0.10);
+}
+
+/* CTA final */
+[data-theme="dark"] .cta { background-color: #541820; }
+[data-theme="dark"] .cta h2 { color: var(--cor-branco); }
+[data-theme="dark"] .cta p { color: rgba(243, 233, 231, 0.9); }
+
+/* Footer (mais profundo que o restante) */
+[data-theme="dark"] .footer { background-color: #0C0304; }
+[data-theme="dark"] .logo-rodape { color: var(--cor-branco); }
+[data-theme="dark"] .logo-rodape .logo-sub { color: var(--cor-texto-suave); }
+[data-theme="dark"] .rodape-marca p,
+[data-theme="dark"] .rodape-contato p,
+[data-theme="dark"] .rodape-horarios p,
+[data-theme="dark"] .rodape-contato a,
+[data-theme="dark"] .rodape-horarios a { color: rgba(243, 233, 231, 0.78); }
+[data-theme="dark"] .rodape-contato a:hover,
+[data-theme="dark"] .rodape-horarios a:hover,
+[data-theme="dark"] .redes-sociais a:hover { color: var(--cor-destaque); }
+[data-theme="dark"] .redes-sociais a { color: var(--cor-texto-suave); }
+[data-theme="dark"] .rodape-contato h3,
+[data-theme="dark"] .rodape-horarios h3 { color: var(--cor-branco); }
+[data-theme="dark"] .rodape-base {
+  color: rgba(243, 233, 231, 0.55);
+  border-top-color: rgba(243, 233, 231, 0.10);
+}
+
+/* Disclaimer / notas / placeholders */
+[data-theme="dark"] .disclaimer,
+[data-theme="dark"] .nota-galeria { color: var(--cor-texto-suave); }
+
+/* =====================================================================
+   BOTÃO DE ALTERNÂNCIA DE TEMA (canto superior direito do header)
+   ===================================================================== */
+.btn-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(46, 94, 78, 0.20);
+  background-color: transparent;
+  color: var(--cor-primaria);
+  cursor: pointer;
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+.btn-tema:hover { background-color: var(--cor-clara); }
+.btn-tema:active { transform: scale(0.94); }
+.btn-tema:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+.btn-tema .icone { width: 20px; height: 20px; }
+.btn-tema .icone-sol { display: none; }
+[data-theme="dark"] .btn-tema .icone-lua { display: none; }
+[data-theme="dark"] .btn-tema .icone-sol { display: block; }
+[data-theme="dark"] .btn-tema {
+  color: var(--cor-destaque);
+  border-color: rgba(194, 122, 128, 0.28);
+}
+[data-theme="dark"] .btn-tema:hover { background-color: var(--cor-clara); }
+
+/* Transições discretas entre temas (respeita movimento reduzido) */
+body,
+.header,
+.clinica,
+.tratamentos,
+.tratamentos-infantis,
+.diferenciais,
+.galeria,
+.faq,
+.localizacao,
+.card-tratamento,
+.card-diferencial,
+.item-galeria,
+.item-acordeao,
+.grupo-form input,
+.grupo-form textarea,
+.cta,
+.footer,
+.menu-mobile {
+  transition: background-color var(--transicao-normal), color var(--transicao-normal), border-color var(--transicao-normal), box-shadow var(--transicao-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .header,
+  .clinica,
+  .tratamentos,
+  .tratamentos-infantis,
+  .diferenciais,
+  .galeria,
+  .faq,
+  .localizacao,
+  .card-tratamento,
+  .card-diferencial,
+  .item-galeria,
+  .item-acordeao,
+  .grupo-form input,
+  .grupo-form textarea,
+  .cta,
+  .footer,
+  .menu-mobile,
+  .btn-tema {
+    transition: none;
+  }
+  .btn-tema:active { transform: none; }
+}
