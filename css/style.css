@@ -785,6 +785,22 @@ ul {
   align-items: start;
 }
 
+/* Mapa da localizacao (Google Maps) */
+.mapa-localizacao {
+  margin-top: var(--espaco-xl);
+  border-radius: var(--raio-borda-grande);
+  overflow: hidden;
+  box-shadow: var(--sombra-media);
+  height: clamp(300px, 40vw, 420px);
+}
+
+.mapa-localizacao iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 .info-localizacao h2 {
   font-size: 2rem;
   margin-bottom: var(--espaco-md);
