@@ -1,0 +1,18 @@
+{
+  "@context": "https://agenticresourcediscovery.org/context/v1",
+  "entries": [
+    {
+      "identifier": "urn:air:sorriaariston.pages.dev:clinica",
+      "displayName": "Sorria Ariston — Odontologia",
+      "type": "text/html",
+      "url": "https://sorriaariston.pages.dev/",
+      "description": "Site institucional da clínica odontológica Sorria Ariston (Dra. Jordana Ribeiro), em Carapicuíba/SP. Reúne tratamentos, diferenciais, perguntas frequentes, endereço, horários e contato.",
+      "capabilities": ["agendamento", "informacoes-clinica", "contato"],
+      "representativeQueries": [
+        "agendar avaliação odontológica em Carapicuíba",
+        "horários de atendimento da clínica Sorria Ariston",
+        "endereço e telefone da Dra. Jordana Ribeiro"
+      ]
+    }
+  ]
+}

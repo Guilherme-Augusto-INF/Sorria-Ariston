@@ -1,0 +1,26 @@
+# Sorria Ariston — Odontologia
+
+> Clínica odontológica em Carapicuíba/SP (bairro Ariston), com a Dra. Jordana Ribeiro. Atendimento acolhedor e individualizado: avaliação, limpeza e prevenção, restaurações, próteses dentárias, ortodontia, atendimento infantil e estética facial.
+
+Site institucional de página única. As seções abaixo resumem o conteúdo; cada link aponta para a seção correspondente da página inicial.
+
+## Página e seções
+
+- [Início](https://sorriaariston.pages.dev/#inicio): apresentação e ações de contato (WhatsApp e telefone).
+- [A Clínica](https://sorriaariston.pages.dev/#clinica): sobre a Dra. Jordana Ribeiro e a estrutura do consultório.
+- [Tratamentos](https://sorriaariston.pages.dev/#tratamentos): lista de serviços odontológicos oferecidos.
+- [Diferenciais](https://sorriaariston.pages.dev/#diferenciais): motivos para escolher a clínica.
+- [Galeria](https://sorriaariston.pages.dev/#galeria): imagens do ambiente da clínica.
+- [Perguntas Frequentes](https://sorriaariston.pages.dev/#faq): dúvidas comuns sobre a clínica.
+- [Localização e Contato](https://sorriaariston.pages.dev/#localizacao): endereço, horários e formulário de mensagem.
+
+## Contato
+
+- [WhatsApp](https://wa.me/5511996228315): agendamento de avaliação.
+- Telefone: (11) 4181-2272.
+- Endereço: Av. Comendador Dante Carraro, 582, Ariston, Carapicuíba/SP, CEP 06396-000.
+- Horários: segunda a sexta, 09:00 às 18:00; sábados, 09:00 às 14:00.
+
+## Optional
+
+- [Instagram](https://www.instagram.com/drajordanaribeiro): perfil da Dra. Jordana Ribeiro.
