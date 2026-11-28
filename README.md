@@ -39,7 +39,8 @@ sorria-ariston/
 - Menu mobile (hamburger) com fechamento por ESC e clique em link
 - Hero com chamada para agendamento
 - Seção "A Clínica" com apresentação da Dra. Jordana Ribeiro
-- Seção "Tratamentos" com cards de serviços
+- Seção "Tratamentos" com cards dos 5 grupos reais de procedimentos
+- Seção "Tratamentos Infantis" com 4 cards (odontopediatria, ortodontia infantil, cáries/alterações, alinhadores e aparelhos)
 - Seção "Diferenciais"
 - Galeria com fotografias reais da clínica (fachada, recepção e Dra. Jordana Ribeiro)
 - FAQ interativo tipo accordion

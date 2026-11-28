@@ -622,6 +622,11 @@ ul {
   font-style: italic;
 }
 
+/* 4b. TRATAMENTOS INFANTIS */
+.tratamentos-infantis {
+  background-color: var(--cor-branco);
+}
+
 /* 5. DIFERENCIAIS */
 .diferenciais {
   background-color: var(--cor-fundo);
