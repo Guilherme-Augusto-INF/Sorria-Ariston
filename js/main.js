@@ -28,7 +28,6 @@
   // ------------------------------------------------------------------
   const btnMenu = document.querySelector('.btn-menu-mobile');
   const menuMobile = document.querySelector('.menu-mobile');
-  const linksMenu = document.querySelectorAll('.menu-lista li a');
 
   // Salva posição de scroll para restaurar ao fechar menu
   let scrollY = 0;
@@ -54,20 +53,38 @@
       document.body.style.width = '100%';
     }
 
-    function fecharMenu() {
+    function fecharMenu(restaurar) {
       menuMobile.classList.remove('aberto');
       btnMenu.setAttribute('aria-expanded', 'false');
       btnMenu.setAttribute('aria-label', 'Abrir menu');
-      // Restaura scroll
+      // Restaura scroll (exceto quando vamos navegar para uma seção)
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.width = '';
-      window.scrollTo(0, scrollY);
+      if (restaurar !== false) {
+        window.scrollTo(0, scrollY);
+      }
     }
 
-    // Fecha o menu ao clicar em um link
-    linksMenu.forEach(function (link) {
-      link.addEventListener('click', fecharMenu);
+    // Navegação interna com URL limpa (sem fragmento) + fecha menu mobile.
+    // Delegação: cobre todos os links internos da página (menu, logo, etc.).
+    document.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      // Preserva o skip-link (acessibilidade: move o foco para o conteúdo)
+      if (link.classList.contains('skip-link')) return;
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      if (menuMobile.classList.contains('aberto')) {
+        fecharMenu(false);
+      }
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
     });
 
     // Fecha o menu ao pressionar ESC
