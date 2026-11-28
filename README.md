@@ -70,7 +70,7 @@ Todos os textos (endereço, telefones, WhatsApp, Instagram, horários, serviços
 
 ## Imagens
 
-A galeria utiliza as fotografias reais já disponíveis no projeto: fachada (`entrada.webp`), recepção (`recepcao.webp`), consultório (`consultório.webp`), Dra. Jordana Ribeiro (`dra-jordana-ribeiro.webp`), área kids (`area kids.webp`) e ambiente interno (`area interna.webp`). A foto de atendimento odontológico ainda não foi fornecida; o item correspondente fica oculto até que a imagem autorizada seja adicionada em `images/`.
+A galeria utiliza as fotografias reais já disponíveis no projeto: fachada (`entrada.webp`), recepção (`recepcao.webp`), consultório (`consultorio.webp`), Dra. Jordana Ribeiro (`dra-jordana-ribeiro.webp`), área kids (`area-kids.webp`) e ambiente interno (`area-interna.webp`). A foto de atendimento odontológico ainda não foi fornecida; o item correspondente fica oculto até que a imagem autorizada seja adicionada em `images/`.
 
 ## Observações importantes
 
