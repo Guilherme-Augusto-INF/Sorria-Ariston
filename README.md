@@ -29,7 +29,7 @@ sorria-ariston/
 - HTML5 semântico
 - CSS3 com variáveis CSS (sem frameworks)
 - JavaScript vanilla (sem jQuery, React, Vue, Bootstrap, etc.)
-- Google Fonts: Playfair Display, Lora, Inter
+- Fontes auto-hospedadas (Playfair Display, Lora, Inter) com `font-display: swap`
 - Dados estruturados Schema.org (LocalBusiness / Dentist)
 - Open Graph, sitemap.xml, robots.txt, canonical
 
@@ -41,9 +41,9 @@ sorria-ariston/
 - Seção "A Clínica" com apresentação da Dra. Jordana Ribeiro
 - Seção "Tratamentos" com cards de serviços
 - Seção "Diferenciais"
-- Galeria visual simples com placeholders de imagem
+- Galeria com fotografias reais da clínica (fachada, recepção e Dra. Jordana Ribeiro)
 - FAQ interativo tipo accordion
-- Localização com endereço, telefones, WhatsApp, Instagram, horários e formulário de contato (feedback visual, sem backend)
+- Localização com endereço, telefones, WhatsApp, Instagram, horários e formulário de contato que compõe a mensagem e abre o WhatsApp da clínica (envio real, sem backend)
 - CTA final com WhatsApp e telefone
 - Footer com contato, redes sociais e horários
 - Animações de fade-in no scroll
@@ -69,15 +69,15 @@ Todos os textos (endereço, telefones, WhatsApp, Instagram, horários, serviços
 
 ## Imagens
 
-As imagens são placeholders com comentário indicando que são de referência. Substituir por fotografias reais da clínica quando disponíveis e autorizadas.
+A galeria utiliza as fotografias reais já disponíveis no projeto: fachada (`entrada.webp`), recepção (`recepcao.webp`) e Dra. Jordana Ribeiro (`dra-jordana-ribeiro.webp`). As fotos de consultório, ambiente interno e atendimento ainda não foram fornecidas; os itens correspondentes ficam ocultos até que as imagens autorizadas sejam adicionadas em `images/`.
 
 ## Observações importantes
 
 - Não inventar depoimentos, avaliações, credenciais ou fotografias como reais da clínica.
 - Conformidade CFO/CRO-SP: sem promessas de resultados clínicos.
-- O formulário de contato é estático (sem backend). Para envio real, integrar com um serviço de formulários ou backend próprio.
+- O formulário de contato compõe uma mensagem com os campos preenchidos e abre o WhatsApp da clínica (envio real, sem backend). Para receber mensagens por e-mail/painel próprio, integrar com um serviço de formulários (ex.: Web3Forms) ou backend.
 - URL atual de publicação: `https://sorriaariston.pages.dev` (temporária, via Cloudflare Pages). Ao comprar o domínio definitivo, atualizar `index.html` (canonical e Open Graph), `sitemap.xml` e `robots.txt`.
 
 ## Como executar
 
-Abra o arquivo `index.html` em qualquer navegador moderno. Não requer build, servidor local ou dependências externas (exceto carregamento das Google Fonts via CDN).
+Abra o arquivo `index.html` em qualquer navegador moderno. Não requer build, servidor local ou dependências externas (fontes auto-hospedadas em `fonts/`).

@@ -142,16 +142,16 @@
   }
 
   // ------------------------------------------------------------------
-  // 4. Formulário de contato — feedback visual (sem backend)
+  // 4. Formulário de contato — envio real via WhatsApp (sem backend)
   // ------------------------------------------------------------------
   const formContato = document.getElementById('form-contato');
 
   if (formContato) {
     formContato.addEventListener('submit', function (event) {
+      event.preventDefault();
+
       // Validar formulário antes de enviar
       if (!formContato.checkValidity()) {
-        event.preventDefault();
-        event.stopPropagation();
         // Mensagem de feedback para campos obrigatórios inválidos
         var feedbackInvalid = formContato.querySelector('.feedback-formulario');
         if (feedbackInvalid) {
@@ -166,41 +166,30 @@
         return;
       }
 
-      event.preventDefault();
-
       const feedback = formContato.querySelector('.feedback-formulario');
-      const botao = formContato.querySelector('button[type="submit"]');
 
-      // Estado de envio
+      // Monta a mensagem a partir dos campos preenchidos
+      const nome = (formContato.querySelector('#nome').value || '').trim();
+      const telefone = (formContato.querySelector('#telefone').value || '').trim();
+      const email = (formContato.querySelector('#email').value || '').trim();
+      const mensagem = (formContato.querySelector('#mensagem').value || '').trim();
+
+      let texto = 'Olá Dra. Jordana Ribeiro, gostaria de agendar uma avaliação na Clínica Sorria Ariston.';
+      texto += '\n\nNome: ' + nome;
+      texto += '\nTelefone/WhatsApp: ' + telefone;
+      if (email) texto += '\nE-mail: ' + email;
+      if (mensagem) texto += '\n\nMensagem: ' + mensagem;
+
+      const urlWhatsapp = WHATSAPP_BASE + '?text=' + encodeURIComponent(texto);
+
+      // Feedback honesto: abre o WhatsApp; o envio é confirmado por lá
       if (feedback) {
-        feedback.textContent = 'Enviando mensagem...';
-        feedback.style.color = 'var(--cor-texto-suave)';
-      }
-      if (botao) {
-        botao.disabled = true;
-        botao.textContent = 'Enviando...';
+        feedback.textContent = 'Abrimos o WhatsApp com sua mensagem. Basta confirmar o envio por lá.';
+        feedback.style.color = 'var(--cor-primaria)';
       }
 
-      // Simula envio (sem backend real)
-      setTimeout(function () {
-        if (feedback) {
-          feedback.textContent =
-            'Mensagem enviada com sucesso! Entraremos em contato em breve.';
-          feedback.style.color = 'var(--cor-primaria)';
-        }
-        if (botao) {
-          botao.disabled = false;
-          botao.textContent = 'Enviar mensagem';
-        }
-        formContato.reset();
-
-        // Limpa o feedback após 5 segundos
-        setTimeout(function () {
-          if (feedback) {
-            feedback.textContent = '';
-          }
-        }, 5000);
-      }, 1200);
+      window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
+      formContato.reset();
     });
   }
 
