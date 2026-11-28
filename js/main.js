@@ -113,32 +113,65 @@
   // ------------------------------------------------------------------
   // 3. Animação de fade-in no scroll (Intersection Observer)
   // ------------------------------------------------------------------
+  // Marca os itens animáveis ANTES de criar o observador, para que ele
+  // realmente observe os elementos (senão ficam invisíveis para sempre).
+  marcarItensAnimaveis();
+
   const elementosAnimaveis = document.querySelectorAll('.animacao-entrada');
 
-  if (prefersReducedMotion) {
-    // Usuário prefere movimento reduzido: mostra elementos imediatamente
-    elementosAnimaveis.forEach(function (el) {
-      el.classList.add('visivel');
-    });
-  } else if (elementosAnimaveis.length > 0 && 'IntersectionObserver' in window) {
-    const observador = new IntersectionObserver(
-      function (entradas) {
-        entradas.forEach(function (entrada) {
-          if (entrada.isIntersecting) {
-            entrada.target.classList.add('visivel');
-            observador.unobserve(entrada.target);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px',
-      }
-    );
+  function revelarElemento(el) {
+    el.classList.add('visivel');
+  }
 
+  // Fallback de segurança: revela tudo que já está na tela ou acima da
+  // dobra, para que nenhuma seção fique invisível se o observer falhar.
+  function revelarAcimaDaDobra() {
+    const limite = window.innerHeight;
     elementosAnimaveis.forEach(function (el) {
-      observador.observe(el);
+      if (el.getBoundingClientRect().top < limite) {
+        revelarElemento(el);
+      }
     });
+  }
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    // Sem suporte ou movimento reduzido: mostra tudo imediatamente.
+    elementosAnimaveis.forEach(revelarElemento);
+  } else {
+    try {
+      const observador = new IntersectionObserver(
+        function (entradas) {
+          entradas.forEach(function (entrada) {
+            if (entrada.isIntersecting) {
+              revelarElemento(entrada.target);
+              observador.unobserve(entrada.target);
+            }
+          });
+        },
+        {
+          threshold: 0.01,
+          rootMargin: '0px 0px -40px 0px',
+        }
+      );
+
+      elementosAnimaveis.forEach(function (el) {
+        observador.observe(el);
+      });
+    } catch (e) {
+      // Se o observer falhar por qualquer motivo, mostra tudo.
+      elementosAnimaveis.forEach(revelarElemento);
+    }
+
+    // Garantias extras: revela ao carregar, rolar, redimensionar ou
+    // navegar por âncora (ex.: clique no item "Tratamentos" do menu).
+    window.addEventListener('scroll', revelarAcimaDaDobra, { passive: true });
+    window.addEventListener('resize', revelarAcimaDaDobra);
+    window.addEventListener('load', revelarAcimaDaDobra);
+    window.addEventListener('pageshow', revelarAcimaDaDobra);
+    window.addEventListener('hashchange', function () {
+      window.setTimeout(revelarAcimaDaDobra, 60);
+    });
+    revelarAcimaDaDobra();
   }
 
   // ------------------------------------------------------------------
@@ -214,6 +247,4 @@
       }
     });
   }
-
-  marcarItensAnimaveis();
 })();
