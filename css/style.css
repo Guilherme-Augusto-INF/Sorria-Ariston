@@ -226,9 +226,11 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  min-height: 72px;
   flex-wrap: wrap;
   gap: var(--espaco-sm);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 .logo {
@@ -294,6 +296,8 @@ ul {
   text-decoration: none;
   transition: background-color var(--transicao-normal), color var(--transicao-normal), border-color var(--transicao-normal);
   line-height: 1.2;
+  max-width: 100%;
+  white-space: nowrap;
 }
 
 .btn:focus-visible {
@@ -330,6 +334,7 @@ ul {
   height: 1.125rem;
   fill: currentColor;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .btn-menu-mobile {
@@ -1217,6 +1222,18 @@ ul {
   .btn-telefone {
     padding: 0.6rem 0.9rem;
     font-size: 0.85rem;
+  }
+
+  /* Área de toque confortável (>=48px) e ícone sem compressão */
+  .btn {
+    min-height: 48px;
+  }
+
+  .btn-menu-mobile {
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero h1 {
